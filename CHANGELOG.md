@@ -17,7 +17,7 @@
 
 ## 2.16.2 - 2025-10-16
 **Improvements**
-* Pushed required wordpress version to 6.6
+* Pushed required WordPress version to 6.6
 
 ## 2.16.1 - 2025-08-21
 **Improvements**
@@ -97,7 +97,7 @@
 
 **Improvements**
 
-* Adjustments for compatibility with wordpress 6.6
+* Adjustments for compatibility with WordPress 6.6
 * Improved navigation submenu CSS
 
 **Bugfixes**
