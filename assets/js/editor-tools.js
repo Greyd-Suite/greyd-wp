@@ -16,17 +16,7 @@ var greyd = greyd || { tools: {}, components: {} };
 	/**
 	 * hold list of active plugins
 	 */
-	var activePlugins = [];
-	wp.apiFetch( { path: '/wp/v2/plugins' } )
-	.then( ( plugins ) => {
-		var active = [];
-		plugins.forEach( ( plugin ) => {
-			if ( plugin.status === 'active' || plugin.status === 'network-active' ) {
-				active.push( plugin.plugin );
-			}
-		} );
-		activePlugins = active;
-	} );
+	var activePlugins = typeof greydThemeActivePlugins !== 'undefined' && Array.isArray( greydThemeActivePlugins ) ? greydThemeActivePlugins : [];
 
 	/**
 	 * check if plugin is active
