@@ -133,6 +133,20 @@ class Editor {
 		);
 		wp_enqueue_script( 'greyd-wp-editor-tools' );
 
+		// active plugins for greyd.tools.isPluginActive(), named like in the REST API (file without '.php')
+		$active_plugins = (array) get_option( 'active_plugins', array() );
+		if ( is_multisite() ) {
+			$active_plugins = array_merge( $active_plugins, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
+		}
+		$active_plugins = array_values( array_unique( array_map( function( $file ) {
+			return preg_replace( '/\.php$/', '', (string) $file );
+		}, $active_plugins ) ) );
+		wp_add_inline_script(
+			'greyd-wp-editor-tools',
+			'var greydThemeActivePlugins = ' . wp_json_encode( $active_plugins ) . ';',
+			'before'
+		);
+
 		wp_register_script(
 			'greyd-wp-editor-components',
 			get_template_directory_uri() . '/assets/js/editor-components.js',
