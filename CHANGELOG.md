@@ -1,4 +1,4 @@
-## 2.18.2 - TBD
+## 2.18.2 - 2026-12-21
 **Improvements**
 * Improved security of the editor, which no longer reads the list of installed plugins from the REST API to check whether a plugin is active. The Greyd Plugin can therefore close that list for users who are not allowed to manage plugins.
 
